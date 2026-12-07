@@ -39,3 +39,19 @@ export async function submitOrderToSheet(orderPayload) {
   });
   return res.json();
 }
+
+export async function submitWholesaleEnquiry(enquiryPayload) {
+  if (!APPS_SCRIPT_URL) {
+    return { status: "success", enquiryId: "WLZ-DEMO-" + Math.floor(1000 + Math.random() * 9000) };
+  }
+
+  const res = await fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    redirect: "follow",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action: "wholesale_enquiry", ...enquiryPayload }),
+  });
+
+  return res.json();
+}
+

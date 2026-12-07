@@ -158,28 +158,31 @@ export const FALLBACK_PRODUCTS = [
   },
 
   // PREMIXES & FLAVOURS
-  {
-    id: "premix-masala",
-    name: "Royal Masala Chai Premix",
-    subtitle: "Instant Estate Premix",
+   {
+    id: "premix-sachet-tea",
+    name: "Velzo Premix Tea Sachets",
+    subtitle: "Instant Single-Serve Tea Sticks",
     category: "Premixes",
     grade: "Instant Premix",
-    price: 390,
-    weight: "500g",
-    description: "Just add hot water for velvety Assam chai infused with crushed cardamom and ginger.",
-    image: "/products/bopsm.png",
+    price: 2500,
+    weight: "14g × 100 Sticks", // Adjust stick count to match your ₹2500 pack
+    description:
+      "Rich, aromatic Assam chai pre-blended in precision-measured 14g single-serve sticks. Simply empty into a cup, add hot water, and stir for a consistently smooth, velvety brew—ideal for offices, hospitality, and travel.",
+    image: "/products/premix-sachet-tea.png",
   },
   {
-    id: "premix-coffee",
-    name: "Velvet Cappuccino Premix",
-    subtitle: "Instant Café Premix",
+    id: "premix-dip-tea",
+    name: "Velzo Estate Dip Tea",
+    subtitle: "Single-Chamber Enveloped Tea Bags",
     category: "Premixes",
-    grade: "Instant Premix",
+    grade: "Dip Tea Bags",
     price: 440,
-    weight: "500g",
-    description: "Creamy, frothy café-style coffee premix made with Chikmagalur soluble coffee.",
-    image: "/products/coffee-80-20.png",
+    weight: "100 Bags (200g)", // Adjust bag count (e.g., 25 / 50 / 100 Bags) to match your ₹440 pack
+    description:
+      "Individually enveloped single-chamber tea bags filled with fine-cut estate CTC tea for rapid infusion and bright, full-bodied liquor. Clean, mess-free, and sealed for peak freshness in every cup.",
+    image: "/products/premix-dip-tea.png",
   },
+
   {
     id: "flavour-elaichi",
     name: "Royal Saffron Elaichi",
