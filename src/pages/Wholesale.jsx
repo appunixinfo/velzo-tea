@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { MessageCircle, Sparkles, Building2 } from "lucide-react";
 import { WHOLESALE_GARDENS, WHOLESALE_PRODUCTS, GRADE_DETAILS } from "../data/wholesaleCatalog";
 
-const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || "919999999999";
+const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || "918951782307";
 const ALL_GRADES = ["All", ...Object.keys(GRADE_DETAILS)];
 
 export default function Wholesale() {
