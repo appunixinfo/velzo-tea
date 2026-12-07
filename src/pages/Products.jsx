@@ -1,10 +1,18 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Plus, Loader2 } from "lucide-react";
 import { fetchProductsFromAPI } from "../services/api";
+import { Plus, Loader2, MessageCircle } from "lucide-react";
 
 const TABS = ["All", "Tea", "Coffee", "Premixes", "Flavours"];
+const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || "918951782307";
+
+const getProductWhatsAppUrl = (product) => {
+  const msg = encodeURIComponent(
+    `Hello Velzo Team, I'm interested in *${product.name}* (${product.subtitle} - ${product.weight}, ₹${product.price}). Please share details.`
+  );
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+};
 
 export default function Products({ onAddToCart }) {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -40,11 +48,10 @@ export default function Products({ onAddToCart }) {
           <button
             key={tab}
             onClick={() => setSearchParams(tab === "All" ? {} : { category: tab })}
-            className={`px-6 py-2.5 rounded-full text-xs tracking-widest uppercase transition-all cursor-pointer ${
-              activeCategory === tab
+            className={`px-6 py-2.5 rounded-full text-xs tracking-widest uppercase transition-all cursor-pointer ${activeCategory === tab
                 ? "bg-[#D4AF37] text-[#071A13] font-bold shadow-lg shadow-[#D4AF37]/25"
                 : "border border-[#D4AF37]/30 text-[#FAF7F0]/80 hover:border-[#D4AF37]"
-            }`}
+              }`}
           >
             {tab}
           </button>
@@ -90,12 +97,23 @@ export default function Products({ onAddToCart }) {
 
                 <div className="flex items-center justify-between pt-4 border-t border-[#D4AF37]/15">
                   <span className="font-serif text-2xl text-[#FAF7F0]">₹{product.price}</span>
-                  <button
-                    onClick={() => onAddToCart(product)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D4AF37] text-[#071A13] text-xs font-bold tracking-wider uppercase hover:bg-[#F3D688] transition-colors cursor-pointer"
-                  >
-                    <Plus className="w-4 h-4" /> Add to Bag
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <a
+                      href={getProductWhatsAppUrl(product)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Enquire on WhatsApp"
+                      className="p-2.5 rounded-full border border-[#D4AF37]/40 text-[#F3D688] hover:bg-[#123C2B] hover:border-[#D4AF37] transition-colors"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                    </a>
+                    <button
+                      onClick={() => onAddToCart(product)}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D4AF37] text-[#071A13] text-xs font-bold tracking-wider uppercase hover:bg-[#F3D688] transition-colors cursor-pointer"
+                    >
+                      <Plus className="w-4 h-4" /> Add to Bag
+                    </button>
+                  </div>
                 </div>
               </div>
             </motion.div>

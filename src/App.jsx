@@ -4,6 +4,8 @@ import Navbar from "./components/Navbar";
 import CartCheckoutDrawer from "./components/CartCheckoutDrawer";
 import Home from "./pages/Home";
 import Products from "./pages/Products";
+import WhatsAppButton from "./components/WhatsAppButton";
+import Wholesale from "./pages/Wholesale";
 
 const CART_STORAGE_KEY = "velzo_cart";
 
@@ -45,6 +47,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products onAddToCart={handleAddToCart} />} />
+        <Route path="/wholesale" element={<Wholesale />} />
       </Routes>
       <CartCheckoutDrawer
         isOpen={cartOpen}
@@ -53,6 +56,7 @@ export default function App() {
         onRemove={handleRemove}
         onClearCart={() => setCart([])}
       />
+      <WhatsAppButton />
     </BrowserRouter>
   );
 }
