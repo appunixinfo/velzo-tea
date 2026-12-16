@@ -16,7 +16,8 @@ const PRODUCT_CATEGORIES = [
   { name: "Tea", desc: "Assam CTC Broken, Fannings & Dust", icon: Leaf },
   { name: "Coffee", desc: "Chikmagalur Soluble & Chicory Blends", icon: Coffee },
   { name: "Premixes", desc: "Instant Royal Chai & Café Premixes", icon: Flame },
-  { name: "Flavours", desc: "Saffron Elaichi & Artisanal Infusions", icon: Sparkles },
+  // { name: "Flavours", desc: "Saffron Elaichi & Artisanal Infusions", icon: Sparkles },
+  { name: "Herbal Tea", desc: "Ayurvedic Green Tea & Botanical Infusions", icon: Leaf },
 ];
 
 export default function Navbar({ cartCount, onOpenCart }) {

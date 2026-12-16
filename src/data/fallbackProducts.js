@@ -1,3 +1,4 @@
+import { HERBAL_TEA_PRODUCTS } from "./herbalTeas";
 export const FALLBACK_PRODUCTS = [
   // TEA COLLECTION
 //   {
@@ -205,4 +206,5 @@ export const FALLBACK_PRODUCTS = [
     description: "100% Chikmagalur soluble coffee delicately infused with toasted hazelnut notes.",
     image: "/products/coffee-100.png",
   },
+   ...HERBAL_TEA_PRODUCTS,
 ];

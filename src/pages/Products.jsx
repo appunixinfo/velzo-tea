@@ -4,7 +4,8 @@ import { motion } from "framer-motion";
 import { fetchProductsFromAPI } from "../services/api";
 import { Plus, Loader2, MessageCircle } from "lucide-react";
 
-const TABS = ["All", "Tea", "Coffee", "Premixes", "Flavours"];
+// const TABS = ["All", "Tea", "Herbal Tea","Coffee", "Premixes", "Flavours"];
+const TABS = ["All", "Tea", "Herbal Tea","Coffee", "Premixes"];
 const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || "918951782307";
 
 const getProductWhatsAppUrl = (product) => {
