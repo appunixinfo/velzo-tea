@@ -2,37 +2,37 @@ export const GRADE_DETAILS = {
   DUST: {
     fullName: "Fine Tea Dust",
     description: "Ultra-fine tea particles engineered for instant colour, rapid infusion, and strong cup strength.",
-    image: "/products/dust.png",
+    image: "/products/dust-wholesale.png",
   },
   PD: {
     fullName: "Pekoe Dust",
     description: "Fine dust grade processed for quick-releasing colour and a rich, robust brew.",
-    image: "/products/pd.png",
+    image: "/products/pd-wholesale.png",
   },
   OF: {
     fullName: "Orange Fannings",
     description: "Smaller particle grade delivering fast infusion, bright colour, and strong liquor—ideal for catering and retail packs.",
-    image: "/products/of.png",
+    image: "/products/of-wholesale.png",
   },
   BP: {
     fullName: "Broken Pekoe",
     description: "Classic granular CTC grade suited for everyday chai, packet blends, and bulk wholesale supply.",
-    image: "/products/bp.png",
+    image: "/products/bp-wholesale.png",
   },
   BOPSM: {
     fullName: "Broken Orange Pekoe Smaller",
     description: "Smaller broken granules crafted for rich body, deep colour, and standout strength in milk tea.",
-    image: "/products/bopsm.png",
+    image: "/products/bopsm-wholesale.png",
   },
   MIX: {
     fullName: "Estate Blend Mix",
     description: "Balanced multi-grade estate blend formulated for consistent taste, body, and cup colour.",
-    image: "/products/bop.png",
+    image: "/products/bop-wholesale.png",
   },
   "Aromatic Premium Mix": {
     fullName: "Aromatic Premium Estate Mix",
     description: "Select aromatic estate blend crafted for heightened fragrance, rich liquor, and premium retail positioning.",
-    image: "/products/bopl.png",
+    image: "/products/bopl-wholesale.png",
   },
 };
 
@@ -122,7 +122,7 @@ export const WHOLESALE_PRODUCTS = WHOLESALE_GARDENS.flatMap((garden) =>
     const meta = GRADE_DETAILS[grade] || {
       fullName: grade,
       description: "Direct estate tea grade available for bulk and wholesale supply.",
-      image: "/products/bop.png",
+      image: `/products/${grade.toLowerCase()}-wholesale.png`,
     };
 
     return {
