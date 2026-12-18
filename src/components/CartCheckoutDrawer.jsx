@@ -6,52 +6,98 @@ import { createRazorpayOrder, submitOrderToSheet, RAZORPAY_KEY_ID } from "../ser
 export default function CartCheckoutDrawer({ isOpen, onClose, cart, onRemove, onClearCart }) {
   const [customer, setCustomer] = useState({ name: "", email: "", phone: "", address: "" });
   const [processing, setProcessing] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [confirmedOrderId, setConfirmedOrderId] = useState(null);
 
   const total = cart.reduce((sum, item) => sum + Number(item.price) * item.qty, 0);
 
   const handleRazorpayPayment = async (e) => {
     e.preventDefault();
-    if (!cart.length) return;
+    if (!cart.length || processing) return;
+
+    setErrorMsg("");
     setProcessing(true);
 
     try {
-      // 1. Create Razorpay order on Apps Script backend (optional in demo mode)
+      // 1. Guard checks before calling the backend
+      if (!RAZORPAY_KEY_ID || !RAZORPAY_KEY_ID.startsWith("rzp_")) {
+        throw new Error(`Invalid or missing Razorpay Key ID (got: ${String(RAZORPAY_KEY_ID)}).`);
+      }
+
+      if (typeof window.Razorpay !== "function") {
+        throw new Error("Razorpay checkout.js failed to load. Check index.html or disable ad blockers.");
+      }
+
+      if (!Number.isFinite(total) || total < 1) {
+        throw new Error("Order total must be at least ₹1.");
+      }
+
+      // 2. Create a real Razorpay order on the backend
       const rzpOrder = await createRazorpayOrder(total);
+      const orderId = rzpOrder?.id || rzpOrder?.order_id;
+
+      if (!orderId || !String(orderId).startsWith("order_")) {
+        console.error("Invalid order payload from createRazorpayOrder:", rzpOrder);
+        throw new Error(
+          rzpOrder?.error || "Backend did not return a valid Razorpay order_id (starts with order_)."
+        );
+      }
+
+      const amountInPaise =
+        Number.isFinite(Number(rzpOrder?.amount)) && Number(rzpOrder.amount) > 0
+          ? Number(rzpOrder.amount)
+          : Math.round(total * 100);
 
       const options = {
         key: RAZORPAY_KEY_ID,
-        amount: Math.round(total * 100), // paise
-        currency: "INR",
-        name: "Velzo Estate Reserve",
+        amount: amountInPaise,
+        currency: rzpOrder?.currency || "INR",
+        name: "Velzo Estate Reserve", // Change to "Velzo" if you prefer the shorter brand name
         description: `Order for ${cart.length} item(s)`,
-        image: "/velzo-logo.png",
-        order_id: rzpOrder?.id, // Passed when Apps Script backend is connected
+        image: `${window.location.origin}/velzo-logo.png`,
+        order_id: orderId,
         prefill: {
-          name: customer.name,
-          email: customer.email,
-          contact: customer.phone,
+          name: customer.name.trim(),
+          email: customer.email.trim(),
+          contact: customer.phone.replace(/\D/g, ""),
         },
         theme: { color: "#123C2B" },
+        modal: {
+          ondismiss: () => setProcessing(false),
+        },
         handler: async (response) => {
-          // 2. Payment succeeded -> Log order in Google Sheets
-          const saved = await submitOrderToSheet({
-            customer,
-            items: cart,
-            totalAmount: total,
-            paymentId: response.razorpay_payment_id,
-          });
-          setConfirmedOrderId(saved.orderId);
-          onClearCart();
+          try {
+            // 3. Payment succeeded -> Log order (and pass order_id + signature for verification)
+            const saved = await submitOrderToSheet({
+              customer,
+              items: cart,
+              totalAmount: total,
+              paymentId: response.razorpay_payment_id,
+              razorpayOrderId: response.razorpay_order_id,
+              signature: response.razorpay_signature,
+            });
+            setConfirmedOrderId(saved?.orderId || response.razorpay_payment_id);
+          } catch (sheetErr) {
+            // Payment already succeeded on Razorpay—still show the payment ID to the customer
+            console.error("Order logging failed after payment:", sheetErr);
+            setConfirmedOrderId(response.razorpay_payment_id);
+          } finally {
+            onClearCart();
+            setProcessing(false);
+          }
         },
       };
 
       const rzp = new window.Razorpay(options);
+      rzp.on("payment.failed", (resp) => {
+        console.error("Razorpay payment failed:", resp.error);
+        setErrorMsg(resp.error?.description || "Payment failed. Please try again.");
+        setProcessing(false);
+      });
       rzp.open();
     } catch (err) {
-      alert("Unable to initiate payment. Please check your Razorpay key configuration.");
-      console.error(err);
-    } finally {
+      console.error("Razorpay initiation error:", err);
+      setErrorMsg(err?.message || "Unable to initiate payment.");
       setProcessing(false);
     }
   };
@@ -94,6 +140,7 @@ export default function CartCheckoutDrawer({ isOpen, onClose, cart, onRemove, on
                 <button
                   onClick={() => {
                     setConfirmedOrderId(null);
+                    setErrorMsg("");
                     onClose();
                   }}
                   className="block mx-auto mt-8 px-6 py-2.5 rounded-full bg-[#D4AF37] text-[#071A13] text-xs font-bold uppercase tracking-widest cursor-pointer"
@@ -170,10 +217,16 @@ export default function CartCheckoutDrawer({ isOpen, onClose, cart, onRemove, on
                       <span className="font-serif text-2xl text-[#F3D688]">₹{total}</span>
                     </div>
 
+                    {errorMsg && (
+                      <p className="text-xs text-red-300 bg-red-950/50 border border-red-400/30 rounded-lg px-3 py-2">
+                        {errorMsg}
+                      </p>
+                    )}
+
                     <button
                       type="submit"
                       disabled={processing}
-                      className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F3D688] text-[#071A13] font-bold text-xs tracking-widest uppercase flex items-center justify-center gap-2 hover:opacity-95 transition cursor-pointer"
+                      className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F3D688] text-[#071A13] font-bold text-xs tracking-widest uppercase flex items-center justify-center gap-2 hover:opacity-95 transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       <Lock className="w-4 h-4" />
                       {processing ? "Opening Razorpay..." : "Pay Securely with Razorpay"}
