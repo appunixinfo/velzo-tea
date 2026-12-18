@@ -50,7 +50,7 @@ export default function Navbar({ cartCount, onOpenCart }) {
               VELZO
             </span>
             <span className="text-[9px] sm:text-[10px] tracking-[0.28em] uppercase text-[#F3D688]/70">
-              Estate Reserve
+              Brews & Blends
             </span>
           </div>
         </Link>

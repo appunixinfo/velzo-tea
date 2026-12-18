@@ -60,7 +60,7 @@ export default function CartCheckoutDrawer({
         key: RAZORPAY_KEY_ID,
         amount: amountInPaise,
         currency: rzpOrder?.currency || "INR",
-        name: "Velzo Tea", // Change to "Velzo" if you prefer the shorter brand name
+        name: "Velzo Brews & Blends", // Change to "Velzo" if you prefer the shorter brand name
         description: `Order for ${totalItems} item(s)`,
         image: `https://velzo-tea.vercel.app/velzo-logo.png`,
         // order_id: orderId,
