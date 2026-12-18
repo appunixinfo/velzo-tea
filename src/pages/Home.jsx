@@ -3,10 +3,10 @@ import { motion } from "framer-motion";
 import { ArrowRight, Award, ShieldCheck, Sparkles } from "lucide-react";
 
 const COLLECTIONS = [
-  { title: "Estate Tea", category: "Tea", subtitle: "BOPL, BPS, BOP, BOPSM, Fannings & Dust", img: "/products/bopl.png" },
-  { title: "Soluble Coffee", category: "Coffee", subtitle: "Chikmagalur 100% Pure & Chicory Blends", img: "/products/coffee-100.png" },
-  { title: "Instant Premixes", category: "Premixes", subtitle: "Royal Masala Chai & Velvet Cappuccino", img: "/products/bopsm.png" },
-  { title: "Signature Flavours", category: "Flavours", subtitle: "Saffron Elaichi & Roasted Hazelnut", img: "/products/coffee-80-20.png" },
+  { title: "Estate Tea", category: "Tea", subtitle: "BOPL, BPS, BOP, BOPSM, Fannings & Dust", img: "https://pub-55fabb18e49c478184f58021f0a54bf4.r2.dev/products/bopl.png" },
+  { title: "Soluble Coffee", category: "Coffee", subtitle: "Chikmagalur 100% Pure & Chicory Blends", img: "https://pub-55fabb18e49c478184f58021f0a54bf4.r2.dev/products/coffee-100.png" },
+  { title: "Instant Premixes", category: "Premixes", subtitle: "Royal Masala Chai & Velvet Cappuccino", img: "https://pub-55fabb18e49c478184f58021f0a54bf4.r2.dev/products/bopsm.png" },
+  { title: "Signature Flavours", category: "Flavours", subtitle: "Saffron Elaichi & Roasted Hazelnut", img: "https://pub-55fabb18e49c478184f58021f0a54bf4.r2.dev/products/coffee-80-20.png" },
 ];
 
 export default function Home() {
@@ -67,7 +67,7 @@ export default function Home() {
               className="relative p-4 rounded-full border border-[#D4AF37]/30 bg-[#123C2B]/40 shadow-[0_0_90px_rgba(212,175,55,0.22)]"
             >
               <img
-                src="/products/velzo-logo.png"
+                src="https://pub-55fabb18e49c478184f58021f0a54bf4.r2.dev/products/velzo-logo.png"
                 alt="Velzo Royal Emblem"
                 className="w-72 h-72 md:w-96 md:h-96 rounded-full object-cover"
               />
