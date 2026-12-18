@@ -2,27 +2,27 @@ export const GRADE_DETAILS = {
   DUST: {
     fullName: "Fine Tea Dust",
     description: "Ultra-fine tea particles engineered for instant colour, rapid infusion, and strong cup strength.",
-    image: "/products/dust-wholesale.png",
+    image: "https://pub-55fabb18e49c478184f58021f0a54bf4.r2.dev/products/dust-wholesale.png",
   },
   PD: {
     fullName: "Pekoe Dust",
     description: "Fine dust grade processed for quick-releasing colour and a rich, robust brew.",
-    image: "/products/pd-wholesale.png",
+    image: "https://pub-55fabb18e49c478184f58021f0a54bf4.r2.dev/products/pd-wholesale.png",
   },
   OF: {
     fullName: "Orange Fannings",
     description: "Smaller particle grade delivering fast infusion, bright colour, and strong liquor—ideal for catering and retail packs.",
-    image: "/products/of-wholesale.png",
+    image: "https://pub-55fabb18e49c478184f58021f0a54bf4.r2.dev/products/of-wholesale.png",
   },
   BP: {
     fullName: "Broken Pekoe",
     description: "Classic granular CTC grade suited for everyday chai, packet blends, and bulk wholesale supply.",
-    image: "/products/bp-wholesale.png",
+    image: "https://pub-55fabb18e49c478184f58021f0a54bf4.r2.dev/products/bp-wholesale.png",
   },
   BOPSM: {
     fullName: "Broken Orange Pekoe Smaller",
     description: "Smaller broken granules crafted for rich body, deep colour, and standout strength in milk tea.",
-    image: "/products/bopsm-wholesale.png",
+    image: "https://pub-55fabb18e49c478184f58021f0a54bf4.r2.dev/products/bopsm-wholesale.png",
   },
   // MIX: {
   //   fullName: "Estate Blend Mix",

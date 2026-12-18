@@ -32,7 +32,7 @@ export const FALLBACK_PRODUCTS = [
     price: 130,
     weight: "250g",
     description: "Smaller particle grade ideal for catering, quick infusion, and tea service.",
-    image: "/products/of-brand-pouch.png",
+    image: "https://pub-55fabb18e49c478184f58021f0a54bf4.r2.dev/products/of-brand-pouch.png",
   },
   {
     id: "tea-of-500",
@@ -43,7 +43,7 @@ export const FALLBACK_PRODUCTS = [
     price: 260,
     weight: "500g",
     description: "Smaller particle grade ideal for catering, quick infusion, and tea service.",
-    image: "/products/of-brand-pouch.png",
+    image: "https://pub-55fabb18e49c478184f58021f0a54bf4.r2.dev/products/of-brand-pouch.png",
   },
   {
     id: "tea-of-1000",
@@ -54,7 +54,7 @@ export const FALLBACK_PRODUCTS = [
     price: 520,
     weight: "1g",
     description: "Smaller particle grade ideal for catering, quick infusion, and tea service.",
-    image: "/products/of-brand-pouch.png",
+    image: "https://pub-55fabb18e49c478184f58021f0a54bf4.r2.dev/products/of-brand-pouch.png",
   },
 //   {
 //     id: "tea-bp",
@@ -133,7 +133,7 @@ export const FALLBACK_PRODUCTS = [
     price: 540,
     weight: "200g",
     description: "Agglomerated pure coffee from Chikmagalur with zero chicory and pure aroma.",
-    image: "/products/coffee-100.png",
+    image: "https://pub-55fabb18e49c478184f58021f0a54bf4.r2.dev/products/coffee-100.png",
   },
   {
     id: "coffee-80-20",
@@ -144,7 +144,7 @@ export const FALLBACK_PRODUCTS = [
     price: 460,
     weight: "200g",
     description: "Smooth, earthy soluble coffee crafted with 20% roasted chicory for balanced body.",
-    image: "/products/coffee-80-20.png",
+    image: "https://pub-55fabb18e49c478184f58021f0a54bf4.r2.dev/products/coffee-80-20.png",
   },
   {
     id: "coffee-60-40",
@@ -155,7 +155,7 @@ export const FALLBACK_PRODUCTS = [
     price: 420,
     weight: "200g",
     description: "Higher-chicory soluble blend offering a deep, fuller, traditional south-style profile.",
-    image: "/products/coffee-60-40.png",
+    image: "https://pub-55fabb18e49c478184f58021f0a54bf4.r2.dev/products/coffee-60-40.png",
   },
 
   // PREMIXES & FLAVOURS
@@ -169,7 +169,7 @@ export const FALLBACK_PRODUCTS = [
     weight: "14g × 100 Sticks", // Adjust stick count to match your ₹2500 pack
     description:
       "Rich, aromatic Assam chai pre-blended in precision-measured 14g single-serve sticks. Simply empty into a cup, add hot water, and stir for a consistently smooth, velvety brew—ideal for offices, hospitality, and travel.",
-    image: "/products/premix-sachet-tea.png",
+    image: "https://pub-55fabb18e49c478184f58021f0a54bf4.r2.dev/products/premix-sachet-tea.png",
   },
   {
     id: "premix-dip-tea",
@@ -181,7 +181,7 @@ export const FALLBACK_PRODUCTS = [
     weight: "100 Bags (200g)", // Adjust bag count (e.g., 25 / 50 / 100 Bags) to match your ₹440 pack
     description:
       "Individually enveloped single-chamber tea bags filled with fine-cut estate CTC tea for rapid infusion and bright, full-bodied liquor. Clean, mess-free, and sealed for peak freshness in every cup.",
-    image: "/products/premix-dip-tea.png",
+    image: "https://pub-55fabb18e49c478184f58021f0a54bf4.r2.dev/products/premix-dip-tea.png",
   },
 
   {
@@ -193,7 +193,7 @@ export const FALLBACK_PRODUCTS = [
     price: 495,
     weight: "250g",
     description: "Green cardamom pods and Kashmiri saffron strands blended with premium broken leaf.",
-    image: "/products/bop.png",
+    image: "https://pub-55fabb18e49c478184f58021f0a54bf4.r2.dev/products/bop.png",
   },
   {
     id: "flavour-hazelnut",
@@ -204,7 +204,7 @@ export const FALLBACK_PRODUCTS = [
     price: 520,
     weight: "200g",
     description: "100% Chikmagalur soluble coffee delicately infused with toasted hazelnut notes.",
-    image: "/products/coffee-100.png",
+    image: "https://pub-55fabb18e49c478184f58021f0a54bf4.r2.dev/products/coffee-100.png",
   },
    ...HERBAL_TEA_PRODUCTS,
 ];
