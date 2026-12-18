@@ -3,6 +3,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Trash2, CheckCircle2, Lock, Plus, Minus } from "lucide-react";
 import { createRazorpayOrder, submitOrderToSheet, RAZORPAY_KEY_ID } from "../services/api";
 
+function formatIndianPhone(rawPhone) {
+  const digits = String(rawPhone || "").replace(/\D/g, "");
+  if (digits.length === 10) return `+91${digits}`;
+  if (digits.length === 11 && digits.startsWith("0")) return `+91${digits.slice(1)}`;
+  if (digits.length === 12 && digits.startsWith("91")) return `+${digits}`;
+  return digits ? `+${digits}` : "";
+}
+
 export default function CartCheckoutDrawer({
   isOpen,
   onClose,
@@ -40,8 +48,28 @@ export default function CartCheckoutDrawer({
         throw new Error("Order total must be at least ₹1.");
       }
 
+      const trimmedName = customer.name.trim();
+      const trimmedEmail = customer.email.trim();
+      const trimmedAddress = customer.address.trim();
+      const formattedPhone = formatIndianPhone(customer.phone);
+      const orderDescription = `Order for ${totalItems} item(s)`;
+      const itemsSummary = cart
+        .map((item) => `${item.name} x${item.qty}`)
+        .join(", ")
+        .slice(0, 256);
+
       // 2. Create a real Razorpay order on the backend
-      const rzpOrder = await createRazorpayOrder(total);
+      const rzpOrder = await createRazorpayOrder(total, {
+        customer: {
+          name: trimmedName,
+          email: trimmedEmail,
+          contact: formattedPhone,
+          address: trimmedAddress,
+        },
+        description: orderDescription,
+        itemsSummary,
+      });
+
       const orderId = rzpOrder?.id || rzpOrder?.order_id;
 
       if (!orderId || !String(orderId).startsWith("order_")) {
@@ -60,15 +88,23 @@ export default function CartCheckoutDrawer({
         key: RAZORPAY_KEY_ID,
         amount: amountInPaise,
         currency: rzpOrder?.currency || "INR",
-        name: "Velzo Brews & Blends", // Change to "Velzo" if you prefer the shorter brand name
-        description: `Order for ${totalItems} item(s)`,
-        image: `https://velzo-tea.vercel.app/velzo-logo.png`,
-        // order_id: orderId,
-        description: `${totalItems} item(s) · Ref: ${orderId}`,
+        name: "Velzo Brews & Blends",
+        description: orderDescription,
+        image: "https://velzo-tea.vercel.app/velzo-logo.png",
+        order_id: orderId,
+        ...(rzpOrder?.customer_id ? { customer_id: rzpOrder.customer_id } : {}),
         prefill: {
-          name: customer.name.trim(),
-          email: customer.email.trim(),
-          contact: customer.phone.replace(/\D/g, ""),
+          name: trimmedName,
+          email: trimmedEmail,
+          contact: formattedPhone,
+        },
+        notes: {
+          description: orderDescription.slice(0, 256),
+          items: itemsSummary,
+          customer_name: trimmedName.slice(0, 256),
+          customer_email: trimmedEmail.slice(0, 256),
+          customer_phone: formattedPhone,
+          shipping_address: trimmedAddress.slice(0, 256),
         },
         theme: { color: "#123C2B" },
         modal: {

@@ -5,7 +5,7 @@ export const HERBAL_TEA_PRODUCTS = [
     subtitle: "Boosts Digestion & Immunity",
     category: "Herbal Tea",
     grade: "Herbal Infusion",
-    price: 160,
+    price: 1,
     weight: "15 Tea Bags",
     description: "Soothing green tea infused with warming ginger and natural honey notes to support digestion and daily immunity.",
     image: "https://organicpetals.in/cdn/shop/files/ginger_honey_copy.jpg?v=1749805495&width=1800",

@@ -20,14 +20,28 @@ export async function fetchProductsFromAPI() {
   }
 }
 
-export async function createRazorpayOrder(amount) {
-  if (!APPS_SCRIPT_URL) return null; // Allows client-side test mode fallback
+export async function createRazorpayOrder(amountInRupees, details = {}) {
   const res = await fetch(APPS_SCRIPT_URL, {
     method: "POST",
-    body: JSON.stringify({ action: "create_razorpay_order", amount }),
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    redirect: "follow",
+    body: JSON.stringify({
+      action: "create_razorpay_order",
+      amount: amountInRupees,
+      customer: details.customer || {},
+      description: details.description || "",
+      itemsSummary: details.itemsSummary || "",
+    }),
   });
-  return res.json();
+
+  const text = await res.text();
+  const data = JSON.parse(text);
+  if (!res.ok || data.status === "error" || data.error) {
+    throw new Error(data.error || `Order creation failed (${res.status})`);
+  }
+  return data;
 }
+
 
 export async function submitOrderToSheet(orderPayload) {
   if (!APPS_SCRIPT_URL) {
