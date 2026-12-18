@@ -2,7 +2,7 @@ import { FALLBACK_PRODUCTS } from "../data/fallbackProducts";
 
 // Replace with your deployed Google Apps Script Web App URL
 export const APPS_SCRIPT_URL = import.meta.env.VITE_APPS_SCRIPT_URL || "https://script.google.com/macros/s/AKfycbzfUMEq93mcBycjpT-Xbzyj7-t--u2QyCV4saY2qHng6BRWqm7h1g6FwyK6OwLXTyU0/exec";
-export const RAZORPAY_KEY_ID = import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_test_U8p5uzueUCC5CL";
+export const RAZORPAY_KEY_ID = import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_live_UDPzNK3hVVjQRJ";
 
 export async function fetchProductsFromAPI() {
   if (!APPS_SCRIPT_URL) return FALLBACK_PRODUCTS;
