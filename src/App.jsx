@@ -14,7 +14,8 @@ export default function App() {
   const [cart, setCart] = useState(() => {
     try {
       const saved = localStorage.getItem(CART_STORAGE_KEY);
-      return saved ? JSON.parse(saved) : [];
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
       return [];
     }
@@ -24,22 +25,37 @@ export default function App() {
 
   // 2. Sync cart to localStorage whenever it changes
   useEffect(() => {
-    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    } catch {
+      // Ignore storage quota or private-mode errors
+    }
   }, [cart]);
 
   const handleAddToCart = (product) => {
     setCart((prev) => {
       const existing = prev.find((i) => i.id === product.id);
       if (existing) {
-        return prev.map((i) => (i.id === product.id ? { ...i, qty: i.qty + 1 } : i));
+        return prev.map((i) =>
+          i.id === product.id ? { ...i, qty: (Number(i.qty) || 0) + 1 } : i
+        );
       }
       return [...prev, { ...product, qty: 1 }];
     });
     setCartOpen(true);
   };
 
+  const handleUpdateQty = (id, newQty) => {
+    const qty = Math.floor(Number(newQty));
+    setCart((prev) =>
+      !Number.isFinite(qty) || qty <= 0
+        ? prev.filter((i) => i.id !== id)
+        : prev.map((i) => (i.id === id ? { ...i, qty } : i))
+    );
+  };
+
   const handleRemove = (id) => setCart((prev) => prev.filter((i) => i.id !== id));
-  const cartCount = cart.reduce((sum, i) => sum + i.qty, 0);
+  const cartCount = cart.reduce((sum, i) => sum + (Number(i.qty) || 0), 0);
 
   return (
     <BrowserRouter>
@@ -53,6 +69,7 @@ export default function App() {
         isOpen={cartOpen}
         onClose={() => setCartOpen(false)}
         cart={cart}
+        onUpdateQty={handleUpdateQty}
         onRemove={handleRemove}
         onClearCart={() => setCart([])}
       />
