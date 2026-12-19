@@ -10,6 +10,7 @@ import {
   Flame,
   Menu,
   X,
+  User,
 } from "lucide-react";
 
 const PRODUCT_CATEGORIES = [
@@ -20,7 +21,7 @@ const PRODUCT_CATEGORIES = [
   { name: "Herbal Tea", desc: "Ayurvedic Green Tea & Botanical Infusions", icon: Leaf },
 ];
 
-export default function Navbar({ cartCount, onOpenCart }) {
+export default function Navbar({ cartCount, onOpenCart, user }) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(true);
@@ -148,6 +149,15 @@ export default function Navbar({ cartCount, onOpenCart }) {
             Premix Order
           </Link>
 
+          <Link
+            to="/account"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#D4AF37]/45 text-xs tracking-widest uppercase text-[#F3D688] hover:bg-[#D4AF37] hover:text-[#071A13] transition-colors whitespace-nowrap"
+          >
+            <User className="w-3.5 h-3.5" />
+            {user ? user.name.split(" ")[0] : "Login"}
+          </Link>
+
+
         </nav>
 
         {/* Right Controls: Bag + Mobile Hamburger */}
@@ -271,6 +281,16 @@ export default function Navbar({ cartCount, onOpenCart }) {
               >
                 Premix Order
               </button>
+
+              <button
+                type="button"
+                onClick={() => handleMobileNavigate("/account")}
+                className="w-full text-left px-4 py-3 rounded-xl text-sm tracking-widest uppercase text-[#F3D688] hover:bg-[#123C2B] transition-colors cursor-pointer flex items-center gap-2"
+              >
+                <User className="w-4 h-4" />
+                {user ? `My Orders (${user.name.split(" ")[0]})` : "Login / Register"}
+              </button>
+
 
             </div>
           </motion.div>

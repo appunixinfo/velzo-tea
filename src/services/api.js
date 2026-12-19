@@ -117,28 +117,84 @@ async function postToScript(payload) {
   }
 }
 
-export async function lookupPremixCustomer(query) {
+// export async function lookupPremixCustomer(query) {
+//   return postToScript({
+//     action: "premix_lookup",
+//     query,
+//   });
+// }
+
+// export async function registerPremixCustomer(details) {
+//   return postToScript({
+//     action: "premix_register",
+//     name: details.name,
+//     businessName: details.businessName,
+//     mobile: details.mobile,
+//     address: details.address || "",
+//   });
+// }
+
+export async function registerUser({
+  name,
+  mobile,
+  password,
+  businessName = "",
+  address = "",
+}) {
+  const res = await postToScript({
+    action: "customer_register",
+    name,
+    mobile,
+    password,
+    businessName,
+    address,
+  });
+
+  if (res.customer && !res.user) {
+    res.user = res.customer;
+  }
+  return res;
+}
+
+export async function loginUser({ mobile, password }) {
+  const res = await postToScript({
+    action: "customer_login",
+    mobile,
+    password,
+  });
+
+  if (res.customer && !res.user) {
+    res.user = res.customer;
+  }
+  return res;
+}
+
+export async function fetchCustomerProfile(token) {
   return postToScript({
-    action: "premix_lookup",
-    query,
+    action: "customer_profile",
+    token,
   });
 }
 
-export async function registerPremixCustomer(details) {
-  return postToScript({
-    action: "premix_register",
-    name: details.name,
-    businessName: details.businessName,
-    mobile: details.mobile,
-    address: details.address || "",
+export async function fetchUserOrders(token) {
+  const res = await postToScript({
+    action: "customer_orders",
+    token,
   });
+
+  if (res.customer && !res.user) {
+    res.user = res.customer;
+  }
+  if (!res.orders) {
+    res.orders = Array.isArray(res.retailOrders) ? res.retailOrders : [];
+  }
+  return res;
 }
 
 export async function submitPremixOrder(order) {
   return postToScript({
     action: "premix_place_order",
-    customerMobile: order.customerMobile,
-    businessName: order.businessName,
+    token: order.token,
     name: order.name,
     mobile: order.mobile,
     address: order.address,
@@ -146,5 +202,7 @@ export async function submitPremixOrder(order) {
     items: order.items,
   });
 }
+
+
 
 

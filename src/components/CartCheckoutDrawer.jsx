@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Trash2, CheckCircle2, Lock, Plus, Minus } from "lucide-react";
 import { createRazorpayOrder, submitOrderToSheet, RAZORPAY_KEY_ID } from "../services/api";
@@ -18,6 +18,7 @@ export default function CartCheckoutDrawer({
   onUpdateQty,
   onRemove,
   onClearCart,
+  user,
 }) {
   const [customer, setCustomer] = useState({ name: "", email: "", phone: "", address: "" });
   const [processing, setProcessing] = useState(false);
@@ -146,6 +147,16 @@ export default function CartCheckoutDrawer({
       setProcessing(false);
     }
   };
+
+  useEffect(() => {
+  if (!user) return;
+  setCustomer((prev) => ({
+    ...prev,
+    name: prev.name || user.name || "",
+    phone: prev.phone || user.mobile || "",
+  }));
+}, [user]);
+
 
   return (
     <AnimatePresence>

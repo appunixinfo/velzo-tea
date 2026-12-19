@@ -16,7 +16,7 @@ const getProductWhatsAppUrl = (product) => {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
 };
 
-export default function Products({ onAddToCart }) {
+export default function Products({ onAddToCart, user, onAuthSuccess, onLogout }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const activeCategory = searchParams.get("category") || "All";
   const activeTab =
@@ -49,8 +49,8 @@ export default function Products({ onAddToCart }) {
     activeTab === "All"
       ? products
       : products.filter(
-          (p) => p.category?.toLowerCase() === activeTab.toLowerCase()
-        );
+        (p) => p.category?.toLowerCase() === activeTab.toLowerCase()
+      );
 
   return (
     <div className="pt-28 pb-24 max-w-7xl mx-auto px-6 min-h-screen">
@@ -64,20 +64,18 @@ export default function Products({ onAddToCart }) {
 
       {/* Category Filter Tabs */}
       <div
-        className={`flex flex-wrap justify-center gap-3 ${
-          isPremixesTab ? "mb-6" : "mb-14"
-        }`}
+        className={`flex flex-wrap justify-center gap-3 ${isPremixesTab ? "mb-6" : "mb-14"
+          }`}
       >
         {TABS.map((tab) => (
           <button
             key={tab}
             type="button"
             onClick={() => setSearchParams(tab === "All" ? {} : { category: tab })}
-            className={`px-6 py-2.5 rounded-full text-xs tracking-widest uppercase transition-all cursor-pointer ${
-              activeTab === tab
+            className={`px-6 py-2.5 rounded-full text-xs tracking-widest uppercase transition-all cursor-pointer ${activeTab === tab
                 ? "bg-[#D4AF37] text-[#071A13] font-bold shadow-lg shadow-[#D4AF37]/25"
                 : "border border-[#D4AF37]/30 text-[#FAF7F0]/80 hover:border-[#D4AF37]"
-            }`}
+              }`}
           >
             {tab}
           </button>
@@ -85,7 +83,12 @@ export default function Products({ onAddToCart }) {
       </div>
 
       {isPremixesTab ? (
-        <PremixOrderForm embedded />
+        <PremixOrderForm
+          embedded
+          user={user}
+          onAuthSuccess={onAuthSuccess}
+          onLogout={onLogout}
+        />
       ) : loading ? (
         <div className="flex justify-center py-24">
           <Loader2 className="w-8 h-8 text-[#D4AF37] animate-spin" />

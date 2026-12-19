@@ -8,9 +8,11 @@ import WhatsAppButton from "./components/WhatsAppButton";
 import Wholesale from "./pages/Wholesale";
 import Business from "./pages/Business";
 import PremixOrder from "./pages/PremixOrder";
+import Account from "./pages/Account";
 
 
 const CART_STORAGE_KEY = "velzo_cart";
+const USER_SESSION_KEY = "velzo_user_session";
 
 export default function App() {
   // 1. Load saved cart from localStorage on initial render
@@ -60,15 +62,68 @@ export default function App() {
   const handleRemove = (id) => setCart((prev) => prev.filter((i) => i.id !== id));
   const cartCount = cart.reduce((sum, i) => sum + (Number(i.qty) || 0), 0);
 
+  const [user, setUser] = useState(() => {
+    try {
+      const saved = localStorage.getItem(USER_SESSION_KEY);
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+
+  const handleAuthSuccess = (session) => {
+    setUser(session);
+    try {
+      localStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
+    } catch { }
+  };
+
+  const handleLogout = () => {
+    setUser(null);
+    try {
+      localStorage.removeItem(USER_SESSION_KEY);
+    } catch { }
+  };
+
   return (
     <BrowserRouter>
-      <Navbar cartCount={cartCount} onOpenCart={() => setCartOpen(true)} />
+      <Navbar cartCount={cartCount} onOpenCart={() => setCartOpen(true)} user={user} />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/products" element={<Products onAddToCart={handleAddToCart} />} />
+        <Route
+          path="/products"
+          element={
+            <Products
+              onAddToCart={handleAddToCart}
+              user={user}
+              onAuthSuccess={handleAuthSuccess}
+              onLogout={handleLogout}
+            />
+          }
+        />
         <Route path="/wholesale" element={<Wholesale />} />
         <Route path="/business" element={<Business />} />
-        <Route path="/premix-order" element={<PremixOrder />} />
+        <Route
+          path="/premix-order"
+          element={
+            <PremixOrder
+              user={user}
+              onAuthSuccess={handleAuthSuccess}
+              onLogout={handleLogout}
+            />
+          }
+        />
+        <Route
+          path="/account"
+          element={
+            <Account
+              user={user}
+              onAuthSuccess={handleAuthSuccess}
+              onLogout={handleLogout}
+            />
+          }
+        />
+
       </Routes>
       <CartCheckoutDrawer
         isOpen={cartOpen}
@@ -77,6 +132,7 @@ export default function App() {
         onUpdateQty={handleUpdateQty}
         onRemove={handleRemove}
         onClearCart={() => setCart([])}
+        user={user}
       />
       <WhatsAppButton />
     </BrowserRouter>
