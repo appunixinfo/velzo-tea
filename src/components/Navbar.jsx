@@ -73,9 +73,8 @@ export default function Navbar({ cartCount, onOpenCart }) {
             >
               <span>Products</span>
               <ChevronDown
-                className={`w-4 h-4 text-[#D4AF37] transition-transform duration-300 ${
-                  dropdownOpen ? "rotate-180" : ""
-                }`}
+                className={`w-4 h-4 text-[#D4AF37] transition-transform duration-300 ${dropdownOpen ? "rotate-180" : ""
+                  }`}
               />
             </button>
 
@@ -134,6 +133,21 @@ export default function Navbar({ cartCount, onOpenCart }) {
           >
             Wholesale
           </Link>
+
+          <Link
+            to="/business"
+            className="text-[#FAF7F0]/80 hover:text-[#F3D688] transition-colors"
+          >
+            Business
+          </Link>
+
+          <Link
+            to="/premix-order"
+            className="text-xs tracking-widest uppercase text-[#FAF7F0]/90 hover:text-[#F3D688] transition-colors whitespace-nowrap"
+          >
+            Premix Order
+          </Link>
+
         </nav>
 
         {/* Right Controls: Bag + Mobile Hamburger */}
@@ -193,9 +207,8 @@ export default function Navbar({ cartCount, onOpenCart }) {
                 >
                   <span>Products</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-[#D4AF37] transition-transform duration-300 ${
-                      mobileProductsOpen ? "rotate-180" : ""
-                    }`}
+                    className={`w-4 h-4 text-[#D4AF37] transition-transform duration-300 ${mobileProductsOpen ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
 
@@ -242,6 +255,23 @@ export default function Navbar({ cartCount, onOpenCart }) {
               >
                 Wholesale
               </button>
+
+              <button
+                onClick={() => handleMobileNavigate("/business")}
+                className="w-full text-left px-4 py-3 rounded-xl text-sm tracking-widest uppercase text-[#FAF7F0]/90 hover:bg-[#123C2B] hover:text-[#F3D688] transition-colors cursor-pointer"
+              >
+                Business
+              </button>
+
+
+              <button
+                type="button"
+                onClick={() => handleMobileNavigate("/premix-order")}
+                className="w-full text-left px-4 py-3 rounded-xl text-sm tracking-widest uppercase text-[#FAF7F0]/90 hover:bg-[#123C2B] hover:text-[#F3D688] transition-colors cursor-pointer"
+              >
+                Premix Order
+              </button>
+
             </div>
           </motion.div>
         )}

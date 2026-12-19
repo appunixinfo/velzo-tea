@@ -6,6 +6,9 @@ import Home from "./pages/Home";
 import Products from "./pages/Products";
 import WhatsAppButton from "./components/WhatsAppButton";
 import Wholesale from "./pages/Wholesale";
+import Business from "./pages/Business";
+import PremixOrder from "./pages/PremixOrder";
+
 
 const CART_STORAGE_KEY = "velzo_cart";
 
@@ -64,6 +67,8 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products onAddToCart={handleAddToCart} />} />
         <Route path="/wholesale" element={<Wholesale />} />
+        <Route path="/business" element={<Business />} />
+        <Route path="/premix-order" element={<PremixOrder />} />
       </Routes>
       <CartCheckoutDrawer
         isOpen={cartOpen}

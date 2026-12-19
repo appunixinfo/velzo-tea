@@ -69,3 +69,82 @@ export async function submitWholesaleEnquiry(enquiryPayload) {
   return res.json();
 }
 
+export async function submitBusinessEnquiry(enquiry) {
+  const res = await fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    redirect: "follow",
+    body: JSON.stringify({
+      action: "business_enquiry",
+      partnerType: enquiry.partnerType,
+      name: enquiry.name,
+      businessName: enquiry.businessName,
+      phone: enquiry.phone,
+      cityState: enquiry.cityState,
+      monthlyVolume: enquiry.monthlyVolume,
+      products: enquiry.products,
+      notes: enquiry.notes,
+    }),
+  });
+
+  const text = await res.text();
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new Error("Unexpected response from server. Please use WhatsApp below.");
+  }
+
+  if (!res.ok || data.status !== "success") {
+    throw new Error(data.error || "Failed to save business enquiry.");
+  }
+  return data; // { status: "success", enquiryId: "BIZ-..." }
+}
+
+async function postToScript(payload) {
+  const res = await fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    redirect: "follow",
+    body: JSON.stringify(payload),
+  });
+
+  const text = await res.text();
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new Error("Server returned an unexpected response. Please try again.");
+  }
+}
+
+export async function lookupPremixCustomer(query) {
+  return postToScript({
+    action: "premix_lookup",
+    query,
+  });
+}
+
+export async function registerPremixCustomer(details) {
+  return postToScript({
+    action: "premix_register",
+    name: details.name,
+    businessName: details.businessName,
+    mobile: details.mobile,
+    address: details.address || "",
+  });
+}
+
+export async function submitPremixOrder(order) {
+  return postToScript({
+    action: "premix_place_order",
+    customerMobile: order.customerMobile,
+    businessName: order.businessName,
+    name: order.name,
+    mobile: order.mobile,
+    address: order.address,
+    notes: order.notes || "",
+    items: order.items,
+  });
+}
+
+
