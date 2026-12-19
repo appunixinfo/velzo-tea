@@ -73,7 +73,7 @@ const WEIGHT_GRAMS = {
 const COPY = {
     en: {
         eyebrow: "B2B Premix Desk · Velzo",
-        heading: "Order Tea Premixes at Your Custom Rates",
+        heading: "Order Tea Premixes",
         sub: "Register once with your business details to unlock personalized pricing across Jaggery and Sugar premixes in 150gm, 250gm, and 1kg packs.",
         tabs: {
             lookup: "Already Registered",
@@ -203,7 +203,7 @@ const COPY = {
 
     mr: {
         eyebrow: "B2B प्रीमिक्स डेस्क · Velzo",
-        heading: "तुमच्या खास व्यावसायिक दरांत चहा प्रीमिक्स ऑर्डर करा",
+        heading: "चहा प्रीमिक्स ऑर्डर करा",
         sub: "गूळ आणि साखर प्रीमिक्स (150gm, 250gm, 1kg) मधील तुमचे वैयक्तिक दर पाहण्यासाठी एकदा नोंदणी करा.",
         tabs: {
             lookup: "आधी नोंदणी झाली आहे",
@@ -332,7 +332,7 @@ const COPY = {
 
     hi: {
         eyebrow: "B2B प्रीमिक्स डेस्क · Velzo",
-        heading: "अपने कस्टम बिज़नेस रेट्स पर चाय प्रीमिक्स ऑर्डर करें",
+        heading: "चाय प्रीमिक्स ऑर्डर करें",
         sub: "गुड़ और चीनी प्रीमिक्स (150gm, 250gm, 1kg) के अपने पर्सनल रेट्स देखने के लिए एक बार रजिस्टर करें।",
         tabs: {
             lookup: "पहले से रजिस्टर्ड",
